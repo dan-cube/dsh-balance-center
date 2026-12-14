@@ -3,7 +3,7 @@
   <h1>DSH Balance &amp; Quota Center · 余额与额度</h1>
   <p><strong>Manage model provider balances and subscription quotas in the DSH sidebar.</strong></p>
   <p>
-    <strong><a href="https://github.com/dan-cube/dsh-balance-center/releases/download/v1.1.0/dsh-balance-center-1.1.0.tgz">Download v1.1.0 (.tgz)</a></strong> ·
+    <strong><a href="https://github.com/dan-cube/dsh-balance-center/releases/download/v1.2.0/dsh-balance-center-1.2.0.tgz">Download v1.2.0 (.tgz)</a></strong> ·
     <a href="#install">Installation guide</a> ·
     <a href="#supported-sources-and-how-to-enable-them">Supported platforms</a>
   </p>
@@ -17,13 +17,13 @@
     <a href="https://www.npmjs.com/package/dsh-balance-center"><img src="https://img.shields.io/npm/v/dsh-balance-center" alt="npm version" /></a>
     <a href="https://github.com/dan-cube/dsh-balance-center/releases"><img src="https://img.shields.io/github/v/release/dan-cube/dsh-balance-center?label=release" alt="release" /></a>
     <a href="https://github.com/dan-cube/dsh-balance-center/blob/main/LICENSE"><img src="https://img.shields.io/github/license/dan-cube/dsh-balance-center" alt="license" /></a>
-    <img src="https://img.shields.io/badge/dsh-tested%200.2.2--rc.3-4B6EF5" alt="Tested on DSH 0.2.2-rc.3" />
+    <img src="https://img.shields.io/badge/dsh-tested%200.3.0--rc.1-4B6EF5" alt="Tested on DSH 0.3.0-rc.1" />
     <a href="https://github.com/dan-cube/dsh-balance-center/stargazers"><img src="https://img.shields.io/github/stars/dan-cube/dsh-balance-center?style=social" alt="stars" /></a>
   </p>
   <p><code>dsh plugin --profile desktop add dsh-balance-center</code></p>
 </div>
 
-**Latest release · v1.1.0 · 2026-11-17** — adds Xiaomi MiMo and OpenCode Go, DSH 0.2.2 integration, low-balance alerts, and Xiaomi authenticated-endpoint validation. [Release notes](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.1.0) · [Version history](CHANGELOG.md)
+**Latest release · v1.2.0 · 2026-12-14** — adapts to DSH 0.3.x and restores the SiliconFlow China balance source. [Release notes](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.2.0) · [Version history](CHANGELOG.md)
 
 View balances and subscription quotas across model providers inside DSH, with low-balance alerts and reset times close at hand.
 
@@ -57,7 +57,7 @@ Screenshots from the running DSH app. The sidebar balance values are masked.
 
 ![Language, alert settings, sidebar toggle and refresh in DSH](assets/settings-demo.gif)
 
-Recorded in a real, isolated DSH 0.2.2-rc.3 Web profile with no model credentials configured. It demonstrates settings operations. The sidebar image above is from the account-connected app with private values masked.
+Recorded in a real, isolated DSH 0.3.0-rc.1 Web profile with no model credentials configured. It demonstrates settings operations. The sidebar image above is from the account-connected app with private values masked.
 
 [Full WebM recording](assets/settings-demo.webm) · [About, privacy and version](docs/screenshots/settings.png)
 
@@ -109,7 +109,7 @@ balance shows `<¥0.01`, and negative debt is rounded with its sign kept.
   configures low-balance/low-quota alerts.
 - **Top-up links** — when the DSH account is signed in, the settings page links to
   top-up and usage pages.
-- **DSH 0.2.2 ready** — verified on `0.2.2-rc.3`; uses the newer Models-card,
+- **DSH 0.3.0 ready** — verified on `0.3.0-rc.1`; uses the newer Models-card,
   General-settings, navigation-icon and overlay extension points.
 - **Theme-native** — only `--dsw-alias-*` theme tokens; works in light and dark.
 
@@ -133,6 +133,7 @@ is a balance center and a quota center.
 | DeepSeek (membership / account login) | DSH sign-in | DSH **Settings → Account & balance** | `DeepSeek 余额：¥xx` |
 | DeepSeek (official API key) | API key | DeepSeek platform, `platform.deepseek.com` | grouped with the account row |
 | Kimi / Moonshot (open platform) | API key | `platform.moonshot.cn` / `platform.moonshot.ai` | `Kimi 余额：¥xx` / `$xx` |
+| SiliconFlow (China) | API key | `cloud.siliconflow.cn` → API keys | `SiliconFlow 余额：¥xx` (international endpoint retired) |
 | OpenRouter | management or inference key | `openrouter.ai` → Keys | account credits, or that key’s remaining limit |
 | StepFun | API key | `platform.stepfun.com` | `StepFun 余额：¥xx` |
 | Novita AI | API key | `novita.ai` → API keys | `Novita 余额：$xx` |
@@ -155,7 +156,7 @@ is a balance center and a quota center.
 1. **Balances** — add the provider in DSH **Settings → Models** and fill its API key (or sign in to DeepSeek). The plugin detects it automatically; use **Add custom balance source** for any other JSON endpoint.
 2. **Subscription quotas** — subscribe to the matching plan, then add `zai` / `zai-coding-cn` / `minimax` / `minimax-cn` / `kimi-coding` / `opencode-go` / `xiaomi-token-plan-cn` / `xiaomi-token-plan-ams` / `xiaomi-token-plan-sgp` under **Third-party model providers** with the membership API key. The plugin calls the quota endpoint with that key — no OAuth and no switch to per-token platform keys.
 3. **Providers without a balance endpoint** (OpenAI, Anthropic, Gemini, Alibaba/Qwen, Volcengine/Ark, Baidu/Qianfan, Tencent/Hunyuan, Groq, Together, …) expose usage/billing APIs only; they are not listed. Use a custom source when they offer a JSON endpoint.
-4. **SiliconFlow** — the vendor retired `/user/info` on 2026-08-14 (live HTTP 410), so it stays unsupported until a replacement appears; use a custom source for a self-hosted relay.
+4. **SiliconFlow** — the China endpoint `api.siliconflow.cn` `/user/info` (CNY) is serving again and shows the balance with an API key; the international endpoint `api.siliconflow.com` is deprecated (HTTP 410).
 
 ### Statuses on the settings page
 
@@ -167,7 +168,7 @@ the sidebar:
 | missing key / 未配置密钥 | route exists but no credential |
 | no subscription plan / 无订阅套餐 | account is not on the matching plan (quota sources) |
 | sign-in expired / 订阅登录已过期 | Kimi Code credential expired; create a new membership key |
-| official balance API retired (HTTP 410) / 官方余额接口已下线 | vendor removed the endpoint (SiliconFlow today) |
+| official balance API retired (HTTP 410) / 官方余额接口已下线 | vendor removed the endpoint (SiliconFlow international today) |
 | key rejected / read failed / 密钥无效 / 读取失败 | wrong key, insufficient permission, or network failure |
 
 Official DeepSeek connections are grouped by default to reduce duplicate readings
@@ -224,22 +225,22 @@ via the Harness credential service under generated `BALANCE_CENTER_*` references
 
 ## Verification scope
 
-- **Verified live** (DSH `0.2.2-rc.3` on the maintainer machine): DeepSeek balance, Kimi / Moonshot balance, Kimi For Coding quota, sidebar rows, settings page, show/hide and ordering, Chinese/English switching, SiliconFlow HTTP 410 explanation, Models-page cards/footer, General-settings row, navigation icon, low-balance overlay, and top-up/usage links.
+- **Verified live** (DSH `0.3.0-rc.1` on the maintainer machine): DeepSeek balance, Kimi / Moonshot balance, Kimi For Coding quota, sidebar rows, settings page, show/hide and ordering, Chinese/English switching, SiliconFlow China balance restored, Models-page cards/footer, General-settings row, navigation icon, low-balance overlay, and top-up/usage links.
 - **Verified with interface fixtures**: StepFun, Novita, GLM Coding Plan, MiniMax Token Plan, OpenCode Go and Xiaomi MiMo (balance and Token Plan) request URLs, auth headers and parsing; Kimi returning both a short-cycle and a weekly window; upstream error-text redaction; custom-source "Test connection" not writing saved credentials.
-- **Not verified**: StepFun, Novita, GLM, MiniMax, OpenCode Go and Xiaomi MiMo against real accounts (interface fixtures only); DSH 0.3.x; the SiliconFlow replacement API (not published yet).
+- **Not verified**: StepFun, Novita, GLM, MiniMax, OpenCode Go and Xiaomi MiMo against real accounts (interface fixtures only); DSH 0.3.x (verified by Host/Client API and Slot inspection on `0.3.0-rc.1`); the SiliconFlow international replacement API.
 
 Development check: `node tools/check.mjs --strict`.
 
 ## Install
 
-[GitHub Release v1.1.0](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.1.0) · [Download the .tgz](https://github.com/dan-cube/dsh-balance-center/releases/download/v1.1.0/dsh-balance-center-1.1.0.tgz)
+[GitHub Release v1.2.0](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.2.0) · [Download the .tgz](https://github.com/dan-cube/dsh-balance-center/releases/download/v1.2.0/dsh-balance-center-1.2.0.tgz)
 
 Balance & Quota Center is a DSH bundle: a Host half plus a browser half.
 
 **From the Plugins page (recommended for most users)**
 
 1. Open **Plugins** in the DSH sidebar.
-2. Choose **Add plugin**, select the npm source if prompted, and enter `dsh-balance-center`. To install this exact release, enter `dsh-balance-center@1.1.0`.
+2. Choose **Add plugin**, select the npm source if prompted, and enter `dsh-balance-center`. To install this exact release, enter `dsh-balance-center@1.2.0`.
 3. Enable the bundle and restart DSH. Open **Settings → Balance & Quota**.
 
 **From the CLI**
@@ -252,10 +253,10 @@ dsh plugin --profile desktop add dsh-balance-center
 dsh plugin --profile web add dsh-balance-center
 
 # Install a specific Git tag
-dsh plugin --profile desktop add 'git+https://github.com/dan-cube/dsh-balance-center.git#v1.1.0'
+dsh plugin --profile desktop add 'git+https://github.com/dan-cube/dsh-balance-center.git#v1.2.0'
 
 # From a downloaded Release asset, using its actual path
-dsh plugin --profile desktop add /absolute/path/to/dsh-balance-center-1.1.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-balance-center-1.2.0.tgz
 ```
 
 For the desktop profile, use the `dsh` command installed by the desktop app.
@@ -313,9 +314,9 @@ The screenshots are cropped or redacted to protect private details. When reporti
 |---|---|
 | `0.2.1-rc.5` | Locally tested according to the release handoff |
 | Other versions within the declared range | Not individually verified |
-| `0.3.x` | Not declared; `engines.dsh` blocks installation until tested |
+| `0.3.x` | Declared; verified on `0.3.0-rc.1` (Host/Client API and Slot check) |
 
-The package declares `"engines": { "dsh": ">=0.2.1-rc.5 <0.3.0-0" }`.
+The package declares `"engines": { "dsh": ">=0.2.1-rc.5 <0.4.0-0" }`.
 
 ## Development
 
@@ -344,4 +345,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-Maintainer: dan-cube · Version 1.1.0 · Updated 2026-11-17
+Maintainer: dan-cube · Version 1.2.0 · Updated 2026-12-14

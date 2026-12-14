@@ -4,6 +4,33 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-14
+
+Compatibility release for DSH 0.3.x and a restored SiliconFlow balance source.
+
+### Changed
+
+- **DSH 0.3.x support** — widened `engines.dsh` from
+  `>=0.2.1-rc.5 <0.3.0-0` to `>=0.2.1-rc.5 <0.4.0-0`. The Host and Client
+  halves were verified against DSH `0.3.0-rc.1` with no API changes required:
+  `connection.fetch.register`, `llm.listProviders` /
+  `listConfigurableProviders`, `settings.describe`, and `credentials.resolve` /
+  `readRecord` signatures all match, and every Client slot the plugin uses
+  (`sidebar.footer.action`, `settings.section`, `settings.section.icon`,
+  `settings.models.provider-card`, `settings.models.footer`,
+  `settings.general.item`, `shell.overlay`) is still present.
+- **SiliconFlow restored** — the China balance endpoint
+  (`GET https://api.siliconflow.cn/v1/user/info`, CNY) is serving again (it
+  answered `401` instead of the retired `410`). The international endpoint
+  (`api.siliconflow.com`) now answers `410` and stays unsupported. Added
+  `SILICONFLOW_API_KEY` to the ambient credential refs.
+
+### Known limitations
+
+- SiliconFlow international remains unsupported (`/user/info` deprecated).
+- The "retired (HTTP 410)" status is kept for the international SiliconFlow
+  host and any future endpoint deprecations.
+
 ## [1.1.0] - 2026-11-17
 
 Adds two quota sources, DSH 0.2.2 UI integrations, low-balance alerts and account

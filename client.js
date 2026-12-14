@@ -87,10 +87,10 @@ window.__ModuleLoader__.load({
       aboutSupport: '1. 支持余额 / 额度',
       aboutApiLabel: 'API 余额',
       aboutMembershipLabel: '会员额度',
-      aboutApiList: 'DeepSeek（账号登录 / 官方 API Key）、Kimi / Moonshot、OpenRouter、StepFun、Novita、Xiaomi MiMo、one-api / new-api 中转站、自定义 JSON 接口。',
+      aboutApiList: 'DeepSeek（账号登录 / 官方 API Key）、Kimi / Moonshot、SiliconFlow（国内）、OpenRouter、StepFun、Novita、Xiaomi MiMo、one-api / new-api 中转站、自定义 JSON 接口。',
       aboutMembershipList: 'GLM Coding Plan（Z.ai / 智谱）、MiniMax Token Plan（国内 / 国际）、Kimi For Coding（Kimi Code）、OpenCode Go、Xiaomi MiMo Token Plan（CN / AMS / SGP）。',
       aboutUnsupported: '2. 暂不支持',
-      aboutUnsupportedList: 'SiliconFlow（官方接口已下线）、OpenAI、Anthropic、Gemini、阿里云百炼 / 通义（含千问 Token Plan，需控制台 Cookie / AK-SK）、火山方舟、百度千帆、腾讯混元、讯飞星火、Groq、Together、Fireworks、Mistral、ModelScope 等；这些平台没有普通 API Key 可读的余额接口。',
+      aboutUnsupportedList: 'SiliconFlow 国际版（官方接口已下线）、OpenAI、Anthropic、Gemini、阿里云百炼 / 通义（含千问 Token Plan，需控制台 Cookie / AK-SK）、火山方舟、百度千帆、腾讯混元、讯飞星火、Groq、Together、Fireworks、Mistral、ModelScope 等；这些平台没有普通 API Key 可读的余额接口。',
       aboutHow: '3. 实现方式',
       aboutHowText: '用各平台的 API Key 或会员 Key 直接查询对应的官方余额 / 额度接口；小米 MiMo 适配器仅向小米官方 HTTPS 地址发起鉴权请求；自定义源会请求你填写的地址。额度以「剩余 % · 重置时间」显示，不是充值余额。新版本还会在「设置 → 模型」的卡片与底部、以及「设置 → 通用设置」中展示，并支持低余额 / 低额度提醒和账号充值/用量链接；点「立即刷新」会重新读取最新数据。',
       aboutPrivacy: '4. 隐私保护',
@@ -248,10 +248,10 @@ window.__ModuleLoader__.load({
       aboutSupport: '1. Balances & quotas',
       aboutApiLabel: 'API balances',
       aboutMembershipLabel: 'Membership quotas',
-      aboutApiList: 'DeepSeek (account login / official API key), Kimi / Moonshot, OpenRouter, StepFun, Novita, Xiaomi MiMo, one-api / new-api relays, custom JSON endpoints.',
+      aboutApiList: 'DeepSeek (account login / official API key), Kimi / Moonshot, SiliconFlow (China), OpenRouter, StepFun, Novita, Xiaomi MiMo, one-api / new-api relays, custom JSON endpoints.',
       aboutMembershipList: 'GLM Coding Plan (Z.ai / BigModel), MiniMax Token Plan (CN / Intl), Kimi For Coding (Kimi Code), OpenCode Go, Xiaomi MiMo Token Plan (CN / AMS / SGP).',
       aboutUnsupported: '2. Not supported',
-      aboutUnsupportedList: 'SiliconFlow (retired API), OpenAI, Anthropic, Gemini, Alibaba Bailian / Qwen (Qwen Token Plan needs console cookies or AK/SK), Volcengine Ark, Baidu Qianfan, Tencent Hunyuan, iFlytek Spark, Groq, Together, Fireworks, Mistral, ModelScope and similar — no ordinary-API-key balance endpoint.',
+      aboutUnsupportedList: 'SiliconFlow international (retired API), OpenAI, Anthropic, Gemini, Alibaba Bailian / Qwen (Qwen Token Plan needs console cookies or AK/SK), Volcengine Ark, Baidu Qianfan, Tencent Hunyuan, iFlytek Spark, Groq, Together, Fireworks, Mistral, ModelScope and similar — no ordinary-API-key balance endpoint.',
       aboutHow: '3. How it works',
       aboutHowText: 'Queries the matching official balance or quota endpoint with each vendor’s API key or membership key; Xiaomi MiMo adapters send authenticated requests only to Xiaomi’s official HTTPS endpoints; custom sources request the URL you enter. Quotas show as “X% left · reset in …”, not top-up balances. The current version also shows them in Settings → Models cards/footer and Settings → General, with low-balance alerts and account top-up/usage links; “Refresh now” re-reads the latest data.',
       aboutPrivacy: '4. Privacy',
@@ -358,11 +358,11 @@ window.__ModuleLoader__.load({
     const DICTS = { zh, en };
     /** Preference defaults. */
     /** Public plugin version shown in the About section; must equal package.json version. */
-    const PLUGIN_VERSION = '1.1.0';
+    const PLUGIN_VERSION = '1.2.0';
     /** Public developer/maintainer shown in the About section. */
     const PLUGIN_AUTHOR = 'dan-cube';
     /** Release date shown in the About section (publisher may confirm it before publishing). */
-    const PLUGIN_UPDATED = '2026-11-17';
+    const PLUGIN_UPDATED = '2026-12-14';
     /** Public GitHub account linked in the About section. */
     const PLUGIN_ACCOUNT = 'https://github.com/dan-cube';
     /** Public repository linked in the About section. */

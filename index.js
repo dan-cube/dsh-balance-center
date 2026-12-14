@@ -38,6 +38,7 @@ const AMBIENT_REFS = {
   openrouter: ['OPENROUTER_API_KEY'],
   stepfun: ['STEPFUN_API_KEY'],
   novita: ['NOVITA_API_KEY'],
+  siliconflow: ['SILICONFLOW_API_KEY'],
   zai: ['ZAI_API_KEY'],
   'zai-coding-cn': ['ZAI_CODING_CN_API_KEY'],
   minimax: ['MINIMAX_API_KEY'],
@@ -649,7 +650,7 @@ async function readOpencodeQuota({ token, signal }) {
   ]
   for (const [index, url] of urls.entries()) {
     const result = await getJson(url, {
-      headers: { authorization: `Bearer ${token}`, 'user-agent': 'dsh-balance-center/1.1.0' },
+      headers: { authorization: `Bearer ${token}`, 'user-agent': 'dsh-balance-center/1.2.0' },
     }, signal)
     if (index === 0 && (result.httpStatus === 404 || result.httpStatus === 405)) continue
     if (result.kind !== 'ok') return failureOf(result)

@@ -3,7 +3,7 @@
   <h1>DSH 模型余额与额度中心 · DSH Balance &amp; Quota Center</h1>
   <p><strong>DSH 多平台模型余额与订阅额度显示管理插件</strong></p>
   <p>
-    <strong><a href="https://github.com/dan-cube/dsh-balance-center/releases/download/v1.1.0/dsh-balance-center-1.1.0.tgz">下载 v1.1.0 (.tgz)</a></strong> ·
+    <strong><a href="https://github.com/dan-cube/dsh-balance-center/releases/download/v1.2.0/dsh-balance-center-1.2.0.tgz">下载 v1.2.0 (.tgz)</a></strong> ·
     <a href="#安装">安装指南</a> ·
     <a href="#支持清单与接入方式">支持清单</a>
   </p>
@@ -13,13 +13,13 @@
     <a href="https://www.npmjs.com/package/dsh-balance-center"><img src="https://img.shields.io/npm/v/dsh-balance-center" alt="npm version" /></a>
     <a href="https://github.com/dan-cube/dsh-balance-center/releases"><img src="https://img.shields.io/github/v/release/dan-cube/dsh-balance-center?label=release" alt="release" /></a>
     <a href="https://github.com/dan-cube/dsh-balance-center/blob/main/LICENSE"><img src="https://img.shields.io/github/license/dan-cube/dsh-balance-center" alt="license" /></a>
-    <img src="https://img.shields.io/badge/dsh-tested%200.2.2--rc.3-4B6EF5" alt="Tested on DSH 0.2.2-rc.3" />
+    <img src="https://img.shields.io/badge/dsh-tested%200.3.0--rc.1-4B6EF5" alt="Tested on DSH 0.3.0-rc.1" />
     <a href="https://github.com/dan-cube/dsh-balance-center/stargazers"><img src="https://img.shields.io/github/stars/dan-cube/dsh-balance-center?style=social" alt="stars" /></a>
   </p>
   <p><code>dsh plugin --profile desktop add dsh-balance-center</code></p>
 </div>
 
-**最近更新 · v1.1.0 · 2026-11-17** — 新增小米 MiMo 与 OpenCode Go，适配 DSH 0.2.2，加入低余额提醒并加固小米接口鉴权地址校验。[本次更新](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.1.0) · [历史版本](CHANGELOG.md)
+**最近更新 · v1.2.0 · 2026-12-14** — 适配 DSH 0.3.x，恢复 SiliconFlow 国内余额显示。[本次更新](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.2.0) · [历史版本](CHANGELOG.md)
 
 在 DSH 里集中查看多个模型平台的余额与订阅额度，快用完时提醒你，省去逐个平台打开控制台查看。在设置页统一管理显示、排序、语言与刷新。
 
@@ -57,7 +57,7 @@
 
 ![语言切换、提醒设置、侧边栏开关与刷新](assets/settings-demo.gif)
 
-演示录于隔离的真实 DSH 0.2.2-rc.3 Web，未配置模型凭据，用于展示设置操作。上方侧边栏图来自已接入账号的真实应用，私密数值已遮挡。
+演示录于隔离的真实 DSH 0.3.0-rc.1 Web，未配置模型凭据，用于展示设置操作。上方侧边栏图来自已接入账号的真实应用，私密数值已遮挡。
 
 [查看完整 WebM 录屏](assets/settings-demo.webm) · [隐私与版本信息实拍](docs/screenshots/settings.png)
 
@@ -75,7 +75,7 @@
 - **融入 DSH「模型」页：**每个服务商卡片直接显示余额 / 额度摘要，「模型」页底部还有汇总与刷新。
 - **通用设置快捷开关：**可在「设置 → 通用设置」直接开启或关闭侧边栏显示，并配置低余额 / 低额度提醒。
 - **充值入口：**已登录 DSH 账号时，设置页提供「充值 / 用量」快捷链接。
-- **DSH 0.2.2 适配：**已在 DSH `0.2.2-rc.3` 实测；新增的 Models 卡片、通用设置、导航图标和悬浮提醒等接入点均已使用。
+- **DSH 0.3.0 适配：**已在 DSH `0.3.0-rc.1` 实测；新增的 Models 卡片、通用设置、导航图标和悬浮提醒等接入点均已使用。
 
 ## 语言与显示
 
@@ -117,6 +117,7 @@
 | DeepSeek（会员 / 账号登录） | 直接登录 DSH | DSH「设置 → 账号与余额」登录 | `DeepSeek 余额：¥xx` |
 | DeepSeek 官方 API Key | API Key | DeepSeek 开放平台 `platform.deepseek.com` | 与账号登录合并为一行 |
 | Kimi / Moonshot 开放平台 | API Key | `platform.moonshot.cn`（国际 `platform.moonshot.ai`） | `Kimi 余额：¥xx` / `$xx` |
+| SiliconFlow（国内） | API Key | `cloud.siliconflow.cn` → API Key | `SiliconFlow 余额：¥xx`（国际版接口已下线） |
 | OpenRouter | 管理密钥或推理密钥 | `openrouter.ai` → Keys | 账户额度，或该 Key 的剩余额度 |
 | StepFun 阶跃星辰 | API Key | `platform.stepfun.com` | `StepFun 余额：¥xx` |
 | Novita AI | API Key | `novita.ai` → API Keys | `Novita 余额：$xx` |
@@ -139,7 +140,7 @@
 1. **余额类**：在 DSH「设置 → 模型」里添加服务商并填 API Key（DeepSeek 也可直接登录账号），插件自动识别；其他 JSON 接口用「添加自定义余额源」。
 2. **订阅额度类**：先订阅套餐，再用「第三方模型提供商」添加 `zai` / `zai-coding-cn` / `minimax` / `minimax-cn` / `kimi-coding` / `opencode-go` / `xiaomi-token-plan-cn` / `xiaomi-token-plan-ams` / `xiaomi-token-plan-sgp`，填入会员 API Key 即可；插件读数不需要 OAuth，也不需要换成开放平台的按量 Key。
 3. **没有余额接口的平台**（OpenAI、Anthropic、Gemini、通义/百炼、火山方舟、文心/千帆、混元、Groq、Together 等）只有用量/账单接口，插件不显示；如有自己的 JSON 接口可用自定义源。
-4. **SiliconFlow / 硅基流动**：官方已于 2026-08-14 下线 `/user/info`（实测 HTTP 410），暂无法显示；等官方替代接口后恢复，自建或中转可用自定义源。
+4. **SiliconFlow / 硅基流动**：国内版 `api.siliconflow.cn` 的 `/user/info`（CNY）已恢复，配置 API Key 即可显示余额；国际版 `api.siliconflow.com` 已下线（HTTP 410）。
 
 ### 设置页状态说明
 
@@ -150,7 +151,7 @@
 | 未配置密钥 | 连接已添加但还没填 Key |
 | 无订阅套餐 | 该账户不是对应套餐（额度接口特有） |
 | 订阅登录已过期 | Kimi Code 会员凭据失效，重新创建会员 Key |
-| 官方余额接口已下线（HTTP 410） | 平台下线了余额接口（目前是 SiliconFlow） |
+| 官方余额接口已下线（HTTP 410） | 平台下线了余额接口（目前是 SiliconFlow 国际版） |
 | 密钥无效 / 读取失败 | Key 错误、权限不足或网络问题 |
 
 官方 DeepSeek 连接默认归并显示，减少同一账号的重复余额行；归并展示一个可读取连接，不累加金额，也不证明这些连接属于同一账号。使用多个 DeepSeek 账号时可开启「分开展示 DeepSeek 的多个连接」。
@@ -161,20 +162,20 @@
 
 ## 验证范围
 
-- **已实机验证**（本机 DSH `0.2.2-rc.3`）：DeepSeek 余额、Kimi / Moonshot 余额、Kimi For Coding 额度、侧边栏行、设置页、显示/隐藏与排序、中英文切换、SiliconFlow HTTP 410 状态说明；「模型」页余额卡片/汇总、通用设置开关、导航图标、低余额提醒、充值/用量链接。
+- **已实机验证**（本机 DSH `0.3.0-rc.1`）：DeepSeek 余额、Kimi / Moonshot 余额、Kimi For Coding 额度、侧边栏行、设置页、显示/隐藏与排序、中英文切换、SiliconFlow 国内余额恢复；「模型」页余额卡片/汇总、通用设置开关、导航图标、低余额提醒、充值/用量链接。
 - **接口 fixtures 验证**：StepFun、Novita、GLM Coding Plan、MiniMax Token Plan、OpenCode Go、Xiaomi MiMo（余额与 Token Plan）的请求地址 / 鉴权头 / 解析；Kimi 同时返回短周期与周额度；上游错误文本脱敏；自定义源「测试连接」不写入已有凭据。
-- **未验证**：StepFun、Novita、GLM、MiniMax、OpenCode Go、Xiaomi MiMo 未在真实账号复现（仅接口 fixtures）；DSH 0.3.x 未测试；SiliconFlow 替代接口尚未发布。
+- **未验证**：StepFun、Novita、GLM、MiniMax、OpenCode Go、Xiaomi MiMo 未在真实账号复现（仅接口 fixtures）；DSH 0.3.x 已通过 Host/Client API 与 Slot 核对（0.3.0-rc.1）；SiliconFlow 国际版替代接口尚未发布。
 
 开发自检：`node tools/check.mjs --strict`。
 
 ## 安装
 
-[GitHub Release v1.1.0](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.1.0) · [下载 .tgz](https://github.com/dan-cube/dsh-balance-center/releases/download/v1.1.0/dsh-balance-center-1.1.0.tgz)
+[GitHub Release v1.2.0](https://github.com/dan-cube/dsh-balance-center/releases/tag/v1.2.0) · [下载 .tgz](https://github.com/dan-cube/dsh-balance-center/releases/download/v1.2.0/dsh-balance-center-1.2.0.tgz)
 
 ### 通过 DSH 插件页面
 
 1. 打开 DSH 侧边栏的「插件」页面，点击「添加插件」。
-2. 输入 `dsh-balance-center`，如需选择来源，选择 npm。要固定安装本次版本，可输入 `dsh-balance-center@1.1.0`。按提示安装并启用。
+2. 输入 `dsh-balance-center`，如需选择来源，选择 npm。要固定安装本次版本，可输入 `dsh-balance-center@1.2.0`。按提示安装并启用。
 3. 首次安装后重启一次 DSH，打开「设置 → 余额与额度」。
 
 ### 通过命令行
@@ -187,10 +188,10 @@ dsh plugin --profile desktop add dsh-balance-center
 dsh plugin --profile web add dsh-balance-center
 
 # 指定 tag 安装
-dsh plugin --profile desktop add 'git+https://github.com/dan-cube/dsh-balance-center.git#v1.1.0'
+dsh plugin --profile desktop add 'git+https://github.com/dan-cube/dsh-balance-center.git#v1.2.0'
 
 # 从已下载的安装包安装，将路径换为文件的实际位置
-dsh plugin --profile desktop add /absolute/path/to/dsh-balance-center-1.1.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-balance-center-1.2.0.tgz
 ```
 
 桌面版请使用桌面应用安装的 `dsh` 命令。如使用自定义 profile，请替换 `desktop` 或 `web`。
@@ -218,9 +219,9 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-balance-center-1.1.0.tgz
 
 插件只列出能够读取余额或额度的来源。请先检查模型连接、余额接口权限与网络状态；如平台提供自己的 JSON 余额接口，可尝试添加自定义来源。
 
-### 为什么硅基流动不显示？
+### 为什么硅基流动国际版不显示？
 
-硅基流动官方已下线 `/user/info` 余额接口（2026-08-14 停止服务，实测返回 HTTP 410），目前没有公开替代接口。插件会把该连接列在设置页并标注原因；等官方提供替代 API 后会重新支持。
+硅基流动国内版 `api.siliconflow.cn` 的 `/user/info`（CNY）已恢复，配置 API Key 后即可显示余额。国际版 `api.siliconflow.com` 的该接口已下线（HTTP 410），暂无替代；插件会把国际版连接列在设置页并标注原因。
 
 ### 订阅额度怎么显示？为什么显示「无订阅套餐」？
 
@@ -236,7 +237,7 @@ GLM Coding Plan、MiniMax Token Plan、Kimi For Coding 属于订阅套餐额度�
 
 ## 兼容性
 
-交接记录中的本地验证版本为 `DSH 0.2.1-rc.5`。当前声明兼容范围为 `>=0.2.1-rc.5 <0.3.0-0`，不代表范围内每一个版本都已逐一实测；暂未声明支持 DSH 0.3.x。
+交接记录中的本地验证版本为 `DSH 0.3.0-rc.1`（此前为 `0.2.1-rc.5`）。当前声明兼容范围为 `>=0.2.1-rc.5 <0.4.0-0`（覆盖 0.2.x 与 0.3.x），不代表范围内每一个版本都已逐一实测。
 
 ## 卸载与升级
 
@@ -274,4 +275,4 @@ node tools/check.mjs --strict
 
 ## 许可证
 
-[MIT](LICENSE) · 维护者：dan-cube · 版本 1.1.0 · 更新于 2026-11-17
+[MIT](LICENSE) · 维护者：dan-cube · 版本 1.2.0 · 更新于 2026-12-14
